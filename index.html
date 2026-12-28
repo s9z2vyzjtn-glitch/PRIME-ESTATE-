@@ -2,225 +2,693 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prime Estates | Find Your Dream Home</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body </body> 
-<!-- Floating WhatsApp Support Chat -->
-<a href="https://wa.me/14067809268?text=Hello%20Prime%20Estates%2C%20I%20need%20assistance."
-   class="whatsapp-chat"
-   target="_blank">
-  <span>💬 Chat with us</span>
-</a>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Prime Estates - Find your dream home. Discover premium properties for sale and rent across the United States.">
+<title>Prime Estates | Find Your Dream Home</title>
 
 <style>
-.whatsapp-chat {
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #222;
+  background: #f7f8fa;
+  line-height: 1.6;
+}
+
+header {
+  background: #102b25;
+  color: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #d5b477;
+}
+
+.hero {
+  min-height: 480px;
+  padding: 100px 7%;
+  color: white;
+  text-align: center;
+  background:
+  linear-gradient(#0008, #0008),
+  url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=85")
+  center/cover;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 6vw, 55px);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.search-box {
+  background: white;
+  padding: 15px;
+  max-width: 750px;
+  margin: auto;
+  display: flex;
+  gap: 10px;
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+
+.search-box input,
+.search-box select {
+  flex: 1;
+  min-width: 130px;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.search-btn,
+.primary-btn {
+  background: #c6a15b;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+section {
+  padding: 65px 7%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  color: #102b25;
+  font-size: 32px;
+}
+
+.section-title p {
+  color: #777;
+}
+
+.properties {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.property-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px #00000010;
+}
+
+.property-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.property-info {
+  padding: 20px;
+}
+
+.property-info h3 {
+  color: #102b25;
+  margin-bottom: 8px;
+}
+
+.price {
+  color: #b18b43;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.property-info p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.property-info button {
+  background: #102b25;
+  color: white;
+  padding: 12px;
+  width: 100%;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.property-info button:hover {
+  background: #c6a15b;
+}
+
+.about {
+  background: #102b25;
+  color: white;
+  text-align: center;
+}
+
+.about h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.about p {
+  max-width: 750px;
+  margin: auto;
+  color: #ddd;
+}
+
+.contact {
+  text-align: center;
+  background: white;
+}
+
+.contact h2 {
+  color: #102b25;
+  margin-bottom: 15px;
+}
+
+.contact p {
+  margin: 10px;
+}
+
+.contact a {
+  color: #b18b43;
+  text-decoration: none;
+}
+
+footer {
+  background: #102b25;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  font-size: 14px;
+}
+
+/* Floating WhatsApp Button */
+
+.whatsapp-button {
   position: fixed;
   bottom: 25px;
   right: 20px;
   background: #25D366;
   color: white;
-  padding: 15px 22px;
+  padding: 14px 20px;
   border-radius: 50px;
   text-decoration: none;
   font-weight: bold;
-  font-family: Arial, sans-serif;
+  box-shadow: 0 4px 12px #0004;
+  z-index: 9998;
+}
+
+/* Live Chat Button */
+
+.live-chat-button {
+  position: fixed;
+  bottom: 85px;
+  right: 20px;
+  background: #102b25;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 50px;
+  font-weight: bold;
   box-shadow: 0 4px 12px #0004;
   z-index: 9999;
 }
+
+/* Live Chat Window */
+
+.chat-window {
+  display: none;
+  position: fixed;
+  bottom: 145px;
+  right: 20px;
+  width: 320px;
+  max-width: calc(100vw - 40px);
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px #0004;
+  z-index: 10000;
+}
+
+.chat-header {
+  background: #102b25;
+  color: white;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-header button {
+  color: white;
+  background: transparent;
+  font-size: 22px;
+}
+
+.chat-body {
+  padding: 18px;
+}
+
+.chat-message {
+  background: #f0f3f1;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.chat-body input,
+.chat-body textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-family: Arial, sans-serif;
+}
+
+.chat-body textarea {
+  height: 85px;
+  resize: vertical;
+}
+
+.chat-send {
+  width: 100%;
+  padding: 13px;
+  background: #25D366;
+  color: white;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.no-results {
+  text-align: center;
+  grid-column: 1 / -1;
+  padding: 30px;
+  color: #777;
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav a {
+    margin: 5px;
+    display: inline-block;
+  }
+
+  .hero {
+    padding: 75px 5%;
+  }
+
+  section {
+    padding: 50px 5%;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box input,
+  .search-box select {
+    width: 100%;
+  }
+}
 </style>
-
-      font-family: Arial, sans-serif;
-      background: #f7f7f7;
-      color: #222;
-    }
-
-    header {
-      background: #102b25;
-      color: white;
-      padding: 22px;
-      text-align: center;
-    }
-
-    header h1 {
-      font-size: 28px;
-    }
-
-    nav {
-      background: #173d32;
-      padding: 15px;
-      text-align: center;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 10px;
-    }
-
-    .hero {
-      background: linear-gradient(#0008, #0008),
-      url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400");
-      background-size: cover;
-      background-position: center;
-      color: white;
-      text-align: center;
-      padding: 110px 20px;
-    }
-
-    .hero h2 {
-      font-size: 38px;
-      margin-bottom: 15px;
-    }
-
-    .hero p {
-      font-size: 18px;
-    }
-
-    .button {
-      display: inline-block;
-      background: #c9a45c;
-      color: #102b25;
-      padding: 14px 25px;
-      margin-top: 25px;
-      text-decoration: none;
-      border-radius: 5px;
-      font-weight: bold;
-    }
-
-    .section {
-      padding: 55px 20px;
-      text-align: center;
-    }
-
-    .section h2 {
-      color: #173d32;
-      margin-bottom: 25px;
-    }
-
-    .properties {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 22px;
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    .property {
-      background: white;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 3px 12px #0001;
-      text-align: left;
-    }
-
-    .property img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-    }
-
-    .property h3, .property p {
-      padding: 10px 15px;
-    }
-
-    .about {
-      background: #e9eee9;
-    }
-
-    footer {
-      background: #102b25;
-      color: white;
-      text-align: center;
-      padding: 30px 15px;
-    }
-
-    @media (max-width: 600px) {
-      .hero h2 {
-        font-size: 29px;
-      }
-    }
-  </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
-  <h1>PRIME ESTATES</h1>
-  <p>Your Trusted Real Estate Partner</p>
+  <div class="logo">PRIME ESTATES</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#properties">Properties</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#properties">Properties</a>
-  <a href="#about">About</a>
-  <a href="#contact">Contact</a>
-</nav>
+<!-- HERO SECTION -->
 
-<section class="hero" id="home">
-  <h2>Find Your Dream Home</h2>
-  <p>Discover beautiful properties for sale and rent.</p>
-  <a class="button" href="#properties">Explore Properties</a>
-</section>
+<div class="hero" id="home">
+  <h1>Find Your Dream Home</h1>
 
-<section class="section" id="properties">
-  <h2>Featured Properties</h2>
+  <p>
+    Discover beautiful properties for sale and rent across the United States.
+  </p>
 
-  <div class="properties">
+  <div class="search-box">
+    <input
+      type="text"
+      id="locationSearch"
+      placeholder="Enter city or location">
 
-    <div class="property">
-      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700" alt="Luxury house">
-      <h3>Luxury Family Home</h3>
-      <p>Beautiful modern home available for sale.</p>
+    <select id="propertyType">
+      <option value="all">All Properties</option>
+      <option value="sale">For Sale</option>
+      <option value="rent">For Rent</option>
+    </select>
+
+    <button class="search-btn" onclick="searchProperties()">
+      Search
+    </button>
+  </div>
+</div>
+
+<!-- PROPERTY SECTION -->
+
+<section id="properties">
+
+  <div class="section-title">
+    <h2>Featured Properties</h2>
+    <p>Explore some of our available properties.</p>
+  </div>
+
+  <div class="properties" id="propertyList">
+
+    <div class="property-card" data-location="miami florida" data-type="sale">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Modern house in Miami">
+
+      <div class="property-info">
+        <h3>Luxury Family House</h3>
+        <p>Miami, Florida</p>
+        <div class="price">$450,000</div>
+        <p>4 Bedrooms | 3 Bathrooms</p>
+        <button onclick="contactAbout('Luxury Family House')">
+          Inquire Now
+        </button>
+      </div>
     </div>
 
-    <div class="property">
-      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700" alt="Modern house">
-      <h3>Modern Residence</h3>
-      <p>Elegant property available for rent.</p>
+    <div class="property-card" data-location="los angeles california" data-type="rent">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Modern apartment">
+
+      <div class="property-info">
+        <h3>Modern Apartment</h3>
+        <p>Los Angeles, California</p>
+        <div class="price">$2,500/month</div>
+        <p>2 Bedrooms | 2 Bathrooms</p>
+        <button onclick="contactAbout('Modern Apartment')">
+          Inquire Now
+        </button>
+      </div>
     </div>
 
-    <div class="property">
-      <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700" alt="Modern interior">
-      <h3>Premium Apartment</h3>
-      <p>Comfortable living in a beautiful setting.</p>
+    <div class="property-card" data-location="dallas texas" data-type="sale">
+      <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Beautiful modern home">
+
+      <div class="property-info">
+        <h3>Contemporary Home</h3>
+        <p>Dallas, Texas</p>
+        <div class="price">$380,000</div>
+        <p>3 Bedrooms | 2 Bathrooms</p>
+        <button onclick="contactAbout('Contemporary Home')">
+          Inquire Now
+        </button>
+      </div>
+    </div>
+
+    <div class="property-card" data-location="houston texas" data-type="rent">
+      <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80" alt="Residential rental property">
+
+      <div class="property-info">
+        <h3>Beautiful Rental Home</h3>
+        <p>Houston, Texas</p>
+        <div class="price">$1,800/month</div>
+        <p>3 Bedrooms | 2 Bathrooms</p>
+        <button onclick="contactAbout('Beautiful Rental Home')">
+          Inquire Now
+        </button>
+      </div>
     </div>
 
   </div>
 </section>
 
-<section class="section about" id="about">
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
   <h2>About Prime Estates</h2>
+
   <p>
-    Prime Estates helps clients find quality homes
-    and investment properties across the United States.
-    We specialize in property sales and rentals.
+    Prime Estates is dedicated to helping clients discover
+    beautiful properties and make confident real estate decisions.
+    Whether you are buying, selling, or renting, we are here
+    to help you find the right property.
   </p>
-  <p><strong>Real Estate Agent:</strong> Mark</p>
 </section>
 
-<section class="section" id="contact">
-  <h2>Contact Us</h2>
-  <p>Ready to find your next property?</p>
-  <p>Call or WhatsApp Mark today.</p>
-  <a class="button" href="https://wa.me/14067809268">
-    Chat on WhatsApp
+<!-- CONTACT SECTION -->
+
+<section class="contact" id="contact">
+
+  <h2>Contact Prime Estates</h2>
+
+  <p>Looking for your next home? Let's talk.</p>
+
+  <p>Business: Prime Estates</p>
+
+  <p>Agent: Mark</p>
+
+  <p>Location: United States</p>
+
+  <p>
+    WhatsApp:
+    <a href="https://wa.me/14067809268">
+      +1 406 780 9268
+    </a>
+  </p>
+
+  <a href="https://wa.me/14067809268?text=Hello%20Prime%20Estates">
+    <button class="primary-btn">
+      Contact Us Today
+    </button>
   </a>
+
 </section>
+
+<!-- FOOTER -->
 
 <footer>
-  <h3>PRIME ESTATES</h3>
-  <p>Find Your Dream Home</p>
-  <p>United States</p>
   <p>© 2026 Prime Estates. All Rights Reserved.</p>
+  <p>Find Your Dream Home.</p>
 </footer>
+
+<!-- WHATSAPP BUTTON -->
+
+<a
+  class="whatsapp-button"
+  href="https://wa.me/14067809268?text=Hello%20Prime%20Estates"
+  target="_blank"
+  rel="noopener">
+  WhatsApp
+</a>
+
+<!-- LIVE CHAT BUTTON -->
+
+<button
+  class="live-chat-button"
+  onclick="toggleChat()">
+  💬 Live Chat
+</button>
+
+<!-- LIVE CHAT WINDOW -->
+
+<div class="chat-window" id="chatWindow">
+
+  <div class="chat-header">
+    <div>
+      <strong>Prime Estates Support</strong>
+      <div style="font-size:12px">
+        How can we help you?
+      </div>
+    </div>
+
+    <button onclick="toggleChat()">×</button>
+  </div>
+
+  <div class="chat-body">
+
+    <div class="chat-message">
+      Hello! Welcome to Prime Estates.
+      Send us a message about the property
+      you are interested in.
+    </div>
+
+    <form onsubmit="sendChat(event)">
+
+      <input
+        type="text"
+        id="chatName"
+        placeholder="Your name"
+        required>
+
+      <input
+        type="email"
+        id="chatEmail"
+        placeholder="Your email address"
+        required>
+
+      <textarea
+        id="chatMessage"
+        placeholder="Type your message..."
+        required></textarea>
+
+      <button class="chat-send" type="submit">
+        Send Message
+      </button>
+
+    </form>
+
+  </div>
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleChat() {
+  const chat = document.getElementById("chatWindow");
+
+  if (chat.style.display === "block") {
+    chat.style.display = "none";
+  } else {
+    chat.style.display = "block";
+  }
+}
+
+function sendChat(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("chatName").value.trim();
+  const email = document.getElementById("chatEmail").value.trim();
+  const message = document.getElementById("chatMessage").value.trim();
+
+  if (!name || !email || !message) {
+    alert("Please complete all fields.");
+    return;
+  }
+
+  const text =
+    "Hello Prime Estates Support!" +
+    "\nName: " + name +
+    "\nEmail: " + email +
+    "\nMessage: " + message;
+
+  const whatsappURL =
+    "https://wa.me/14067809268?text=" +
+    encodeURIComponent(text);
+
+  window.open(whatsappURL, "_blank");
+}
+
+function contactAbout(property) {
+  const message =
+    "Hello Prime Estates, I am interested in " + property +
+    ". Please provide more information.";
+
+  window.open(
+    "https://wa.me/14067809268?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+function searchProperties() {
+
+  const location = document
+    .getElementById("locationSearch")
+    .value.toLowerCase()
+    .trim();
+
+  const type = document
+    .getElementById("propertyType")
+    .value;
+
+  const cards = document.querySelectorAll(".property-card");
+
+  let results = 0;
+
+  cards.forEach(card => {
+
+    const propertyLocation = card.dataset.location;
+    const propertyType = card.dataset.type;
+
+    const locationMatch =
+      location === "" || propertyLocation.includes(location);
+
+    const typeMatch =
+      type === "all" || propertyType === type;
+
+    if (locationMatch && typeMatch) {
+      card.style.display = "block";
+      results++;
+    } else {
+      card.style.display = "none";
+    }
+
+  });
+
+  let notice = document.getElementById("searchNotice");
+
+  if (!notice) {
+    notice = document.createElement("p");
+    notice.id = "searchNotice";
+    notice.className = "no-results";
+    document.getElementById("propertyList").before(notice);
+  }
+
+  notice.textContent = results === 0
+    ? "No matching properties found. Please try another search."
+    : results + " matching properties found.";
+
+}
+
+</script>
 
 </body>
 </html>
